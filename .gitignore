@@ -14,3 +14,9 @@ package-lock.json
 .DS_Store
 .env
 .mypy_cache/
+
+# local-only agent/editor settings — never committed (this repository is public)
+AGENTS.md
+CLAUDE.local.md
+.claude/
+.codex/
