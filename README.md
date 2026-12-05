@@ -259,7 +259,7 @@ The repository is public. `.github/workflows/publish.yml` (manual `workflow_disp
 has one job per registry — npm, PyPI, NuGet, and a Packagist mirror — and each is gated on that
 registry's token secret existing on this repo; missing it, the job prints a clear skip notice instead
 of failing. **No token exists yet for any of the four** (`gh secret list --repo ozbuz/dona-api` is
-empty) — adding one is Bek's action, no code change needed after. Nothing here creates a registry
+empty) — adding one is a maintainer's action, no code change needed after. Nothing here creates a registry
 account.
 
 | Registry | Secret it needs | What ships |
