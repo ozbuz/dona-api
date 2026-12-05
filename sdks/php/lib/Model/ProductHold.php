@@ -319,7 +319,7 @@ class ProductHold implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets reason
      *
-     * @param string $reason `shop_not_activated` — a pending shop's publish waits in `product_shop_holds`. `unfulfilled_order` — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at `ack_url`.
+     * @param string $reason `shop_not_activated` — a pending shop's publish waits in `product_shop_holds`. `unfulfilled_order` — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at `ack_url`. `over_size_limit` — the delivery wall took the product off sale: a side over 120 cm or a unit over 50 kg, which Dona does not carry; correct `weight_kg` / the sizes (a PATCH) and it returns. `own_delivery_required` — an oversize unit Dona Express does not carry while the shop does not deliver it itself: the same fix, or turn on own delivery in the portal. Both are set by the weight or size write itself (2026-12-05).
      *
      * @return self
      */
@@ -373,7 +373,7 @@ class ProductHold implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets since
      *
-     * @param \DateTime|null $since With `reason=unfulfilled_order` on a product read: when the fulfilment hold began (ISO 8601, Tashkent `+05:00`).
+     * @param \DateTime|null $since On a product read, with `reason=unfulfilled_order` / `over_size_limit` / `own_delivery_required`: when the hold began (ISO 8601, Tashkent `+05:00`).
      *
      * @return self
      */

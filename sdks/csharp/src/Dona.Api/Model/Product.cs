@@ -56,10 +56,16 @@ namespace Dona.Api.Model
         /// <param name="ikpu">ikpu</param>
         /// <param name="packageCode">packageCode</param>
         /// <param name="videoUrl">videoUrl</param>
+        /// <param name="weightKg">Weight of ONE unit in kilograms; &#x60;null&#x60; while unset. Additive (2026-12-05).</param>
+        /// <param name="lengthCm">Length of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05).</param>
+        /// <param name="widthCm">Width of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05).</param>
+        /// <param name="heightCm">Height of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05).</param>
+        /// <param name="weightVerifiedByDona">&#x60;true&#x60; while the weight is exactly what a person at Dona set from an order&#39;s correction dialog (the weighed parcel) — a PATCH that changes &#x60;weight_kg&#x60; ends the mark, and the delivery fee then follows your number again. Read-only; &#x60;false&#x60; for every product Dona never corrected. Additive (2026-12-05).</param>
+        /// <param name="sizesVerifiedByDona">&#x60;true&#x60; while the whole box (length, width, height) is exactly what a person at Dona measured; changing any side ends the mark. Read-only. Additive (2026-12-05).</param>
         /// <param name="hold">hold</param>
         /// <param name="removedByDona">«Dona tomonidan sotuvdan olindi» — set while Dona keeps the product off sale (a moderation ban, an IP notice, a staff removal, an open listing review); null otherwise. A seller pause, a sold-out or a draft is never marked. Additive (2026-10-26).</param>
         [JsonConstructor]
-        public Product(Guid id, LocalizedText title, string status, long priceUzs, int stock, bool hasVariants, List<Variant> variants, List<string> imageUrls, Dictionary<string, Object> attributes, string createdVia, int openIssues, string varVersion, DateTimeOffset createdAt, DateTimeOffset updatedAt, LocalizedText? description = default, Guid? categoryId = default, string? brand = default, string? sellerSku = default, string? barcode = default, string? externalId = default, long? compareAtUzs = default, string? ikpu = default, string? packageCode = default, string? videoUrl = default, ProductHold? hold = default, Option<DonaRemoval?> removedByDona = default)
+        public Product(Guid id, LocalizedText title, string status, long priceUzs, int stock, bool hasVariants, List<Variant> variants, List<string> imageUrls, Dictionary<string, Object> attributes, string createdVia, int openIssues, string varVersion, DateTimeOffset createdAt, DateTimeOffset updatedAt, LocalizedText? description = default, Guid? categoryId = default, string? brand = default, string? sellerSku = default, string? barcode = default, string? externalId = default, long? compareAtUzs = default, string? ikpu = default, string? packageCode = default, string? videoUrl = default, Option<decimal?> weightKg = default, Option<decimal?> lengthCm = default, Option<decimal?> widthCm = default, Option<decimal?> heightCm = default, Option<bool?> weightVerifiedByDona = default, Option<bool?> sizesVerifiedByDona = default, ProductHold? hold = default, Option<DonaRemoval?> removedByDona = default)
         {
             Id = id;
             Title = title;
@@ -85,6 +91,12 @@ namespace Dona.Api.Model
             Ikpu = ikpu;
             PackageCode = packageCode;
             VideoUrl = videoUrl;
+            WeightKgOption = weightKg;
+            LengthCmOption = lengthCm;
+            WidthCmOption = widthCm;
+            HeightCmOption = heightCm;
+            WeightVerifiedByDonaOption = weightVerifiedByDona;
+            SizesVerifiedByDonaOption = sizesVerifiedByDona;
             Hold = hold;
             RemovedByDonaOption = removedByDona;
             OnCreated();
@@ -246,6 +258,90 @@ namespace Dona.Api.Model
         public string? VideoUrl { get; set; }
 
         /// <summary>
+        /// Used to track the state of WeightKg
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> WeightKgOption { get; private set; }
+
+        /// <summary>
+        /// Weight of ONE unit in kilograms; &#x60;null&#x60; while unset. Additive (2026-12-05).
+        /// </summary>
+        /// <value>Weight of ONE unit in kilograms; &#x60;null&#x60; while unset. Additive (2026-12-05).</value>
+        [JsonPropertyName("weight_kg")]
+        public decimal? WeightKg { get { return this.WeightKgOption.Value; } set { this.WeightKgOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of LengthCm
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> LengthCmOption { get; private set; }
+
+        /// <summary>
+        /// Length of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05).
+        /// </summary>
+        /// <value>Length of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05).</value>
+        [JsonPropertyName("length_cm")]
+        public decimal? LengthCm { get { return this.LengthCmOption.Value; } set { this.LengthCmOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of WidthCm
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> WidthCmOption { get; private set; }
+
+        /// <summary>
+        /// Width of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05).
+        /// </summary>
+        /// <value>Width of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05).</value>
+        [JsonPropertyName("width_cm")]
+        public decimal? WidthCm { get { return this.WidthCmOption.Value; } set { this.WidthCmOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of HeightCm
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> HeightCmOption { get; private set; }
+
+        /// <summary>
+        /// Height of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05).
+        /// </summary>
+        /// <value>Height of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05).</value>
+        [JsonPropertyName("height_cm")]
+        public decimal? HeightCm { get { return this.HeightCmOption.Value; } set { this.HeightCmOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of WeightVerifiedByDona
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> WeightVerifiedByDonaOption { get; private set; }
+
+        /// <summary>
+        /// &#x60;true&#x60; while the weight is exactly what a person at Dona set from an order&#39;s correction dialog (the weighed parcel) — a PATCH that changes &#x60;weight_kg&#x60; ends the mark, and the delivery fee then follows your number again. Read-only; &#x60;false&#x60; for every product Dona never corrected. Additive (2026-12-05).
+        /// </summary>
+        /// <value>&#x60;true&#x60; while the weight is exactly what a person at Dona set from an order&#39;s correction dialog (the weighed parcel) — a PATCH that changes &#x60;weight_kg&#x60; ends the mark, and the delivery fee then follows your number again. Read-only; &#x60;false&#x60; for every product Dona never corrected. Additive (2026-12-05).</value>
+        [JsonPropertyName("weight_verified_by_dona")]
+        public bool? WeightVerifiedByDona { get { return this.WeightVerifiedByDonaOption.Value; } set { this.WeightVerifiedByDonaOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of SizesVerifiedByDona
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> SizesVerifiedByDonaOption { get; private set; }
+
+        /// <summary>
+        /// &#x60;true&#x60; while the whole box (length, width, height) is exactly what a person at Dona measured; changing any side ends the mark. Read-only. Additive (2026-12-05).
+        /// </summary>
+        /// <value>&#x60;true&#x60; while the whole box (length, width, height) is exactly what a person at Dona measured; changing any side ends the mark. Read-only. Additive (2026-12-05).</value>
+        [JsonPropertyName("sizes_verified_by_dona")]
+        public bool? SizesVerifiedByDona { get { return this.SizesVerifiedByDonaOption.Value; } set { this.SizesVerifiedByDonaOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets Hold
         /// </summary>
         [JsonPropertyName("hold")]
@@ -297,6 +393,12 @@ namespace Dona.Api.Model
             sb.Append("  Ikpu: ").Append(Ikpu).Append("\n");
             sb.Append("  PackageCode: ").Append(PackageCode).Append("\n");
             sb.Append("  VideoUrl: ").Append(VideoUrl).Append("\n");
+            sb.Append("  WeightKg: ").Append(WeightKg).Append("\n");
+            sb.Append("  LengthCm: ").Append(LengthCm).Append("\n");
+            sb.Append("  WidthCm: ").Append(WidthCm).Append("\n");
+            sb.Append("  HeightCm: ").Append(HeightCm).Append("\n");
+            sb.Append("  WeightVerifiedByDona: ").Append(WeightVerifiedByDona).Append("\n");
+            sb.Append("  SizesVerifiedByDona: ").Append(SizesVerifiedByDona).Append("\n");
             sb.Append("  Hold: ").Append(Hold).Append("\n");
             sb.Append("  RemovedByDona: ").Append(RemovedByDona).Append("\n");
             sb.Append("}\n");
@@ -370,6 +472,12 @@ namespace Dona.Api.Model
             Option<string?> ikpu = default;
             Option<string?> packageCode = default;
             Option<string?> videoUrl = default;
+            Option<decimal?> weightKg = default;
+            Option<decimal?> lengthCm = default;
+            Option<decimal?> widthCm = default;
+            Option<decimal?> heightCm = default;
+            Option<bool?> weightVerifiedByDona = default;
+            Option<bool?> sizesVerifiedByDona = default;
             Option<ProductHold?> hold = default;
             Option<DonaRemoval?> removedByDona = default;
 
@@ -459,6 +567,24 @@ namespace Dona.Api.Model
                             break;
                         case "video_url":
                             videoUrl = new Option<string?>(utf8JsonReader.GetString());
+                            break;
+                        case "weight_kg":
+                            weightKg = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "length_cm":
+                            lengthCm = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "width_cm":
+                            widthCm = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "height_cm":
+                            heightCm = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "weight_verified_by_dona":
+                            weightVerifiedByDona = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "sizes_verified_by_dona":
+                            sizesVerifiedByDona = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "hold":
                             hold = new Option<ProductHold?>(JsonSerializer.Deserialize<ProductHold>(ref utf8JsonReader, jsonSerializerOptions));
@@ -589,7 +715,13 @@ namespace Dona.Api.Model
             if (updatedAt.IsSet && updatedAt.Value == null)
                 throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class Product.");
 
-            return new Product(id.Value!.Value!, title.Value!, status.Value!, priceUzs.Value!.Value!, stock.Value!.Value!, hasVariants.Value!.Value!, variants.Value!, imageUrls.Value!, attributes.Value!, createdVia.Value!, openIssues.Value!.Value!, varVersion.Value!, createdAt.Value!.Value!, updatedAt.Value!.Value!, description.Value!, categoryId.Value!, brand.Value!, sellerSku.Value!, barcode.Value!, externalId.Value!, compareAtUzs.Value!, ikpu.Value!, packageCode.Value!, videoUrl.Value!, hold.Value!, removedByDona);
+            if (weightVerifiedByDona.IsSet && weightVerifiedByDona.Value == null)
+                throw new ArgumentNullException(nameof(weightVerifiedByDona), "Property is not nullable for class Product.");
+
+            if (sizesVerifiedByDona.IsSet && sizesVerifiedByDona.Value == null)
+                throw new ArgumentNullException(nameof(sizesVerifiedByDona), "Property is not nullable for class Product.");
+
+            return new Product(id.Value!.Value!, title.Value!, status.Value!, priceUzs.Value!.Value!, stock.Value!.Value!, hasVariants.Value!.Value!, variants.Value!, imageUrls.Value!, attributes.Value!, createdVia.Value!, openIssues.Value!.Value!, varVersion.Value!, createdAt.Value!.Value!, updatedAt.Value!.Value!, description.Value!, categoryId.Value!, brand.Value!, sellerSku.Value!, barcode.Value!, externalId.Value!, compareAtUzs.Value!, ikpu.Value!, packageCode.Value!, videoUrl.Value!, weightKg, lengthCm, widthCm, heightCm, weightVerifiedByDona, sizesVerifiedByDona, hold.Value!, removedByDona);
         }
 
         /// <summary>
@@ -716,6 +848,36 @@ namespace Dona.Api.Model
                 writer.WriteString("video_url", product.VideoUrl);
             else
                 writer.WriteNull("video_url");
+
+            if (product.WeightKgOption.IsSet)
+                if (product.WeightKgOption.Value != null)
+                    writer.WriteNumber("weight_kg", product.WeightKgOption.Value!.Value);
+                else
+                    writer.WriteNull("weight_kg");
+
+            if (product.LengthCmOption.IsSet)
+                if (product.LengthCmOption.Value != null)
+                    writer.WriteNumber("length_cm", product.LengthCmOption.Value!.Value);
+                else
+                    writer.WriteNull("length_cm");
+
+            if (product.WidthCmOption.IsSet)
+                if (product.WidthCmOption.Value != null)
+                    writer.WriteNumber("width_cm", product.WidthCmOption.Value!.Value);
+                else
+                    writer.WriteNull("width_cm");
+
+            if (product.HeightCmOption.IsSet)
+                if (product.HeightCmOption.Value != null)
+                    writer.WriteNumber("height_cm", product.HeightCmOption.Value!.Value);
+                else
+                    writer.WriteNull("height_cm");
+
+            if (product.WeightVerifiedByDonaOption.IsSet)
+                writer.WriteBoolean("weight_verified_by_dona", product.WeightVerifiedByDonaOption.Value!.Value);
+
+            if (product.SizesVerifiedByDonaOption.IsSet)
+                writer.WriteBoolean("sizes_verified_by_dona", product.SizesVerifiedByDonaOption.Value!.Value);
 
             if (product.Hold != null)
             {

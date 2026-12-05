@@ -17,12 +17,14 @@ class ProductStateHoldType0:
     """
     Attributes:
         reason (str): `shop_not_activated` · a category requirement · `unfulfilled_order` (a fulfilment hold keeps it
-            off sale: the write succeeded; release at `ack_url`).
+            off sale: the write succeeded; release at `ack_url`) · `over_size_limit` / `own_delivery_required` (the delivery
+            wall took it off sale: the write succeeded; correct the weight or sizes — a unit side over 120 cm or over 50 kg
+            is not carried, an oversize unit needs own delivery).
         ack_url (str | Unset): With `reason=unfulfilled_order` only: the seller portal page that releases the product
             (`https://seller.dona.uz/products/{id}?release=1`). The API never releases a fulfilment hold — the seller
             acknowledges in the portal or the app.
-        since (datetime.datetime | Unset): With `reason=unfulfilled_order` on a product read: when the fulfilment hold
-            began (ISO 8601, Tashkent `+05:00`).
+        since (datetime.datetime | Unset): On a product read, with `reason=unfulfilled_order` / `over_size_limit` /
+            `own_delivery_required`: when the hold began (ISO 8601, Tashkent `+05:00`).
     """
 
     reason: str

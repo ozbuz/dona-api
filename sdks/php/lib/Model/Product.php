@@ -75,6 +75,12 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
         'package_code' => 'string',
         'image_urls' => 'string[]',
         'video_url' => 'string',
+        'weight_kg' => 'float',
+        'length_cm' => 'float',
+        'width_cm' => 'float',
+        'height_cm' => 'float',
+        'weight_verified_by_dona' => 'bool',
+        'sizes_verified_by_dona' => 'bool',
         'attributes' => 'array<string,mixed>',
         'created_via' => 'string',
         'hold' => '\Dona\Api\Model\ProductHold',
@@ -111,6 +117,12 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
         'package_code' => null,
         'image_urls' => 'uri',
         'video_url' => 'uri',
+        'weight_kg' => null,
+        'length_cm' => null,
+        'width_cm' => null,
+        'height_cm' => null,
+        'weight_verified_by_dona' => null,
+        'sizes_verified_by_dona' => null,
         'attributes' => null,
         'created_via' => null,
         'hold' => null,
@@ -145,6 +157,12 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
         'package_code' => true,
         'image_urls' => false,
         'video_url' => true,
+        'weight_kg' => true,
+        'length_cm' => true,
+        'width_cm' => true,
+        'height_cm' => true,
+        'weight_verified_by_dona' => false,
+        'sizes_verified_by_dona' => false,
         'attributes' => false,
         'created_via' => false,
         'hold' => true,
@@ -259,6 +277,12 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
         'package_code' => 'package_code',
         'image_urls' => 'image_urls',
         'video_url' => 'video_url',
+        'weight_kg' => 'weight_kg',
+        'length_cm' => 'length_cm',
+        'width_cm' => 'width_cm',
+        'height_cm' => 'height_cm',
+        'weight_verified_by_dona' => 'weight_verified_by_dona',
+        'sizes_verified_by_dona' => 'sizes_verified_by_dona',
         'attributes' => 'attributes',
         'created_via' => 'created_via',
         'hold' => 'hold',
@@ -293,6 +317,12 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
         'package_code' => 'setPackageCode',
         'image_urls' => 'setImageUrls',
         'video_url' => 'setVideoUrl',
+        'weight_kg' => 'setWeightKg',
+        'length_cm' => 'setLengthCm',
+        'width_cm' => 'setWidthCm',
+        'height_cm' => 'setHeightCm',
+        'weight_verified_by_dona' => 'setWeightVerifiedByDona',
+        'sizes_verified_by_dona' => 'setSizesVerifiedByDona',
         'attributes' => 'setAttributes',
         'created_via' => 'setCreatedVia',
         'hold' => 'setHold',
@@ -327,6 +357,12 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
         'package_code' => 'getPackageCode',
         'image_urls' => 'getImageUrls',
         'video_url' => 'getVideoUrl',
+        'weight_kg' => 'getWeightKg',
+        'length_cm' => 'getLengthCm',
+        'width_cm' => 'getWidthCm',
+        'height_cm' => 'getHeightCm',
+        'weight_verified_by_dona' => 'getWeightVerifiedByDona',
+        'sizes_verified_by_dona' => 'getSizesVerifiedByDona',
         'attributes' => 'getAttributes',
         'created_via' => 'getCreatedVia',
         'hold' => 'getHold',
@@ -412,6 +448,12 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('package_code', $data ?? [], null);
         $this->setIfExists('image_urls', $data ?? [], null);
         $this->setIfExists('video_url', $data ?? [], null);
+        $this->setIfExists('weight_kg', $data ?? [], null);
+        $this->setIfExists('length_cm', $data ?? [], null);
+        $this->setIfExists('width_cm', $data ?? [], null);
+        $this->setIfExists('height_cm', $data ?? [], null);
+        $this->setIfExists('weight_verified_by_dona', $data ?? [], null);
+        $this->setIfExists('sizes_verified_by_dona', $data ?? [], null);
         $this->setIfExists('attributes', $data ?? [], null);
         $this->setIfExists('created_via', $data ?? [], null);
         $this->setIfExists('hold', $data ?? [], null);
@@ -1099,6 +1141,196 @@ class Product implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['video_url'] = $video_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets weight_kg
+     *
+     * @return float|null
+     */
+    public function getWeightKg()
+    {
+        return $this->container['weight_kg'];
+    }
+
+    /**
+     * Sets weight_kg
+     *
+     * @param float|null $weight_kg Weight of ONE unit in kilograms; `null` while unset. Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setWeightKg($weight_kg)
+    {
+        if (is_null($weight_kg)) {
+            array_push($this->openAPINullablesSetToNull, 'weight_kg');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('weight_kg', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['weight_kg'] = $weight_kg;
+
+        return $this;
+    }
+
+    /**
+     * Gets length_cm
+     *
+     * @return float|null
+     */
+    public function getLengthCm()
+    {
+        return $this->container['length_cm'];
+    }
+
+    /**
+     * Sets length_cm
+     *
+     * @param float|null $length_cm Length of ONE unit in centimetres; `null` while unset. Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setLengthCm($length_cm)
+    {
+        if (is_null($length_cm)) {
+            array_push($this->openAPINullablesSetToNull, 'length_cm');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('length_cm', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['length_cm'] = $length_cm;
+
+        return $this;
+    }
+
+    /**
+     * Gets width_cm
+     *
+     * @return float|null
+     */
+    public function getWidthCm()
+    {
+        return $this->container['width_cm'];
+    }
+
+    /**
+     * Sets width_cm
+     *
+     * @param float|null $width_cm Width of ONE unit in centimetres; `null` while unset. Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setWidthCm($width_cm)
+    {
+        if (is_null($width_cm)) {
+            array_push($this->openAPINullablesSetToNull, 'width_cm');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('width_cm', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['width_cm'] = $width_cm;
+
+        return $this;
+    }
+
+    /**
+     * Gets height_cm
+     *
+     * @return float|null
+     */
+    public function getHeightCm()
+    {
+        return $this->container['height_cm'];
+    }
+
+    /**
+     * Sets height_cm
+     *
+     * @param float|null $height_cm Height of ONE unit in centimetres; `null` while unset. Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setHeightCm($height_cm)
+    {
+        if (is_null($height_cm)) {
+            array_push($this->openAPINullablesSetToNull, 'height_cm');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('height_cm', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['height_cm'] = $height_cm;
+
+        return $this;
+    }
+
+    /**
+     * Gets weight_verified_by_dona
+     *
+     * @return bool|null
+     */
+    public function getWeightVerifiedByDona()
+    {
+        return $this->container['weight_verified_by_dona'];
+    }
+
+    /**
+     * Sets weight_verified_by_dona
+     *
+     * @param bool|null $weight_verified_by_dona `true` while the weight is exactly what a person at Dona set from an order's correction dialog (the weighed parcel) — a PATCH that changes `weight_kg` ends the mark, and the delivery fee then follows your number again. Read-only; `false` for every product Dona never corrected. Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setWeightVerifiedByDona($weight_verified_by_dona)
+    {
+        if (is_null($weight_verified_by_dona)) {
+            throw new \InvalidArgumentException('non-nullable weight_verified_by_dona cannot be null');
+        }
+        $this->container['weight_verified_by_dona'] = $weight_verified_by_dona;
+
+        return $this;
+    }
+
+    /**
+     * Gets sizes_verified_by_dona
+     *
+     * @return bool|null
+     */
+    public function getSizesVerifiedByDona()
+    {
+        return $this->container['sizes_verified_by_dona'];
+    }
+
+    /**
+     * Sets sizes_verified_by_dona
+     *
+     * @param bool|null $sizes_verified_by_dona `true` while the whole box (length, width, height) is exactly what a person at Dona measured; changing any side ends the mark. Read-only. Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setSizesVerifiedByDona($sizes_verified_by_dona)
+    {
+        if (is_null($sizes_verified_by_dona)) {
+            throw new \InvalidArgumentException('non-nullable sizes_verified_by_dona cannot be null');
+        }
+        $this->container['sizes_verified_by_dona'] = $sizes_verified_by_dona;
 
         return $this;
     }
