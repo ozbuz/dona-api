@@ -28,6 +28,12 @@ Name | Type | Description | Notes
 **Ikpu** | **string** |  | 
 **PackageCode** | **string** |  | 
 **VideoUrl** | **string** |  | 
+**WeightKg** | **decimal** | Weight of ONE unit in kilograms; &#x60;null&#x60; while unset. Additive (2026-12-05). | [optional] 
+**LengthCm** | **decimal** | Length of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05). | [optional] 
+**WidthCm** | **decimal** | Width of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05). | [optional] 
+**HeightCm** | **decimal** | Height of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05). | [optional] 
+**WeightVerifiedByDona** | **bool** | &#x60;true&#x60; while the weight is exactly what a person at Dona set from an order&#39;s correction dialog (the weighed parcel) — a PATCH that changes &#x60;weight_kg&#x60; ends the mark, and the delivery fee then follows your number again. Read-only; &#x60;false&#x60; for every product Dona never corrected. Additive (2026-12-05). | [optional] 
+**SizesVerifiedByDona** | **bool** | &#x60;true&#x60; while the whole box (length, width, height) is exactly what a person at Dona measured; changing any side ends the mark. Read-only. Additive (2026-12-05). | [optional] 
 **Hold** | [**ProductHold**](ProductHold.md) |  | 
 **RemovedByDona** | [**DonaRemoval**](DonaRemoval.md) | «Dona tomonidan sotuvdan olindi» — set while Dona keeps the product off sale (a moderation ban, an IP notice, a staff removal, an open listing review); null otherwise. A seller pause, a sold-out or a draft is never marked. Additive (2026-10-26). | [optional] 
 

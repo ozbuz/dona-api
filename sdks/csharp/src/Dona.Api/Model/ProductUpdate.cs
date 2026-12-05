@@ -46,9 +46,13 @@ namespace Dona.Api.Model
         /// <param name="imageUrls">imageUrls</param>
         /// <param name="videoUrl">videoUrl</param>
         /// <param name="attributes">attributes</param>
+        /// <param name="weightKg">On PATCH an absent field is unchanged and a value replaces. Weight of ONE unit in kilograms — above 0, at most 3 decimals, under 1000 (the column is numeric(6,3)). It drives the seller delivery fee. Refusals: &#x60;details[].code&#x60; &#x3D; &#x60;invalid_weight&#x60; (zero, negative, more than 3 decimals), &#x60;weight_out_of_range&#x60; (1000 kg or more), &#x60;parcel_required&#x60; (a &#x60;publish&#x60; while &#x60;catalog.require_parcel_for_active&#x60; is on and the product has no weight). &#x60;null&#x60; is &#x60;invalid&#x60; — a weight can be changed, not unset. Additive (2026-12-05).</param>
+        /// <param name="lengthCm">Length of ONE unit in centimetres — above 0, at most 1 decimal (the column keeps 0.1 cm — a second decimal is refused, never rounded), under 100000. Refusals: &#x60;invalid_size&#x60; (zero, negative, more than 1 decimal), &#x60;length_out_of_range&#x60;. The three sides are independent: send any of them. Additive (2026-12-05).</param>
+        /// <param name="widthCm">Width of ONE unit in centimetres — same rule as &#x60;length_cm&#x60; (&#x60;invalid_size&#x60;, &#x60;width_out_of_range&#x60;). Additive (2026-12-05).</param>
+        /// <param name="heightCm">Height of ONE unit in centimetres — same rule as &#x60;length_cm&#x60; (&#x60;invalid_size&#x60;, &#x60;height_out_of_range&#x60;). Additive (2026-12-05).</param>
         /// <param name="varVersion">Optional optimistic lock; stale ⇒ &#x60;409 version_conflict&#x60;.</param>
         [JsonConstructor]
-        public ProductUpdate(Option<LocalizedText?> title = default, Option<LocalizedText?> description = default, Option<Guid?> categoryId = default, Option<string?> brand = default, Option<string?> barcode = default, Option<string?> externalId = default, Option<long?> priceUzs = default, Option<long?> compareAtUzs = default, Option<int?> stock = default, Option<string?> ikpu = default, Option<string?> packageCode = default, Option<List<string>?> imageUrls = default, Option<string?> videoUrl = default, Option<Dictionary<string, Object>?> attributes = default, Option<string?> varVersion = default)
+        public ProductUpdate(Option<LocalizedText?> title = default, Option<LocalizedText?> description = default, Option<Guid?> categoryId = default, Option<string?> brand = default, Option<string?> barcode = default, Option<string?> externalId = default, Option<long?> priceUzs = default, Option<long?> compareAtUzs = default, Option<int?> stock = default, Option<string?> ikpu = default, Option<string?> packageCode = default, Option<List<string>?> imageUrls = default, Option<string?> videoUrl = default, Option<Dictionary<string, Object>?> attributes = default, Option<decimal?> weightKg = default, Option<decimal?> lengthCm = default, Option<decimal?> widthCm = default, Option<decimal?> heightCm = default, Option<string?> varVersion = default)
         {
             TitleOption = title;
             DescriptionOption = description;
@@ -64,6 +68,10 @@ namespace Dona.Api.Model
             ImageUrlsOption = imageUrls;
             VideoUrlOption = videoUrl;
             AttributesOption = attributes;
+            WeightKgOption = weightKg;
+            LengthCmOption = lengthCm;
+            WidthCmOption = widthCm;
+            HeightCmOption = heightCm;
             VarVersionOption = varVersion;
             OnCreated();
         }
@@ -254,6 +262,62 @@ namespace Dona.Api.Model
         public Dictionary<string, Object>? Attributes { get { return this.AttributesOption.Value; } set { this.AttributesOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of WeightKg
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> WeightKgOption { get; private set; }
+
+        /// <summary>
+        /// On PATCH an absent field is unchanged and a value replaces. Weight of ONE unit in kilograms — above 0, at most 3 decimals, under 1000 (the column is numeric(6,3)). It drives the seller delivery fee. Refusals: &#x60;details[].code&#x60; &#x3D; &#x60;invalid_weight&#x60; (zero, negative, more than 3 decimals), &#x60;weight_out_of_range&#x60; (1000 kg or more), &#x60;parcel_required&#x60; (a &#x60;publish&#x60; while &#x60;catalog.require_parcel_for_active&#x60; is on and the product has no weight). &#x60;null&#x60; is &#x60;invalid&#x60; — a weight can be changed, not unset. Additive (2026-12-05).
+        /// </summary>
+        /// <value>On PATCH an absent field is unchanged and a value replaces. Weight of ONE unit in kilograms — above 0, at most 3 decimals, under 1000 (the column is numeric(6,3)). It drives the seller delivery fee. Refusals: &#x60;details[].code&#x60; &#x3D; &#x60;invalid_weight&#x60; (zero, negative, more than 3 decimals), &#x60;weight_out_of_range&#x60; (1000 kg or more), &#x60;parcel_required&#x60; (a &#x60;publish&#x60; while &#x60;catalog.require_parcel_for_active&#x60; is on and the product has no weight). &#x60;null&#x60; is &#x60;invalid&#x60; — a weight can be changed, not unset. Additive (2026-12-05).</value>
+        [JsonPropertyName("weight_kg")]
+        public decimal? WeightKg { get { return this.WeightKgOption.Value; } set { this.WeightKgOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of LengthCm
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> LengthCmOption { get; private set; }
+
+        /// <summary>
+        /// Length of ONE unit in centimetres — above 0, at most 1 decimal (the column keeps 0.1 cm — a second decimal is refused, never rounded), under 100000. Refusals: &#x60;invalid_size&#x60; (zero, negative, more than 1 decimal), &#x60;length_out_of_range&#x60;. The three sides are independent: send any of them. Additive (2026-12-05).
+        /// </summary>
+        /// <value>Length of ONE unit in centimetres — above 0, at most 1 decimal (the column keeps 0.1 cm — a second decimal is refused, never rounded), under 100000. Refusals: &#x60;invalid_size&#x60; (zero, negative, more than 1 decimal), &#x60;length_out_of_range&#x60;. The three sides are independent: send any of them. Additive (2026-12-05).</value>
+        [JsonPropertyName("length_cm")]
+        public decimal? LengthCm { get { return this.LengthCmOption.Value; } set { this.LengthCmOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of WidthCm
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> WidthCmOption { get; private set; }
+
+        /// <summary>
+        /// Width of ONE unit in centimetres — same rule as &#x60;length_cm&#x60; (&#x60;invalid_size&#x60;, &#x60;width_out_of_range&#x60;). Additive (2026-12-05).
+        /// </summary>
+        /// <value>Width of ONE unit in centimetres — same rule as &#x60;length_cm&#x60; (&#x60;invalid_size&#x60;, &#x60;width_out_of_range&#x60;). Additive (2026-12-05).</value>
+        [JsonPropertyName("width_cm")]
+        public decimal? WidthCm { get { return this.WidthCmOption.Value; } set { this.WidthCmOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of HeightCm
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> HeightCmOption { get; private set; }
+
+        /// <summary>
+        /// Height of ONE unit in centimetres — same rule as &#x60;length_cm&#x60; (&#x60;invalid_size&#x60;, &#x60;height_out_of_range&#x60;). Additive (2026-12-05).
+        /// </summary>
+        /// <value>Height of ONE unit in centimetres — same rule as &#x60;length_cm&#x60; (&#x60;invalid_size&#x60;, &#x60;height_out_of_range&#x60;). Additive (2026-12-05).</value>
+        [JsonPropertyName("height_cm")]
+        public decimal? HeightCm { get { return this.HeightCmOption.Value; } set { this.HeightCmOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of VarVersion
         /// </summary>
         [JsonIgnore]
@@ -289,6 +353,10 @@ namespace Dona.Api.Model
             sb.Append("  ImageUrls: ").Append(ImageUrls).Append("\n");
             sb.Append("  VideoUrl: ").Append(VideoUrl).Append("\n");
             sb.Append("  Attributes: ").Append(Attributes).Append("\n");
+            sb.Append("  WeightKg: ").Append(WeightKg).Append("\n");
+            sb.Append("  LengthCm: ").Append(LengthCm).Append("\n");
+            sb.Append("  WidthCm: ").Append(WidthCm).Append("\n");
+            sb.Append("  HeightCm: ").Append(HeightCm).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -341,6 +409,10 @@ namespace Dona.Api.Model
             Option<List<string>?> imageUrls = default;
             Option<string?> videoUrl = default;
             Option<Dictionary<string, Object>?> attributes = default;
+            Option<decimal?> weightKg = default;
+            Option<decimal?> lengthCm = default;
+            Option<decimal?> widthCm = default;
+            Option<decimal?> heightCm = default;
             Option<string?> varVersion = default;
 
             while (utf8JsonReader.Read())
@@ -400,6 +472,18 @@ namespace Dona.Api.Model
                         case "attributes":
                             attributes = new Option<Dictionary<string, Object>?>(JsonSerializer.Deserialize<Dictionary<string, Object>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "weight_kg":
+                            weightKg = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "length_cm":
+                            lengthCm = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "width_cm":
+                            widthCm = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "height_cm":
+                            heightCm = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
                         case "version":
                             varVersion = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -445,10 +529,22 @@ namespace Dona.Api.Model
             if (attributes.IsSet && attributes.Value == null)
                 throw new ArgumentNullException(nameof(attributes), "Property is not nullable for class ProductUpdate.");
 
+            if (weightKg.IsSet && weightKg.Value == null)
+                throw new ArgumentNullException(nameof(weightKg), "Property is not nullable for class ProductUpdate.");
+
+            if (lengthCm.IsSet && lengthCm.Value == null)
+                throw new ArgumentNullException(nameof(lengthCm), "Property is not nullable for class ProductUpdate.");
+
+            if (widthCm.IsSet && widthCm.Value == null)
+                throw new ArgumentNullException(nameof(widthCm), "Property is not nullable for class ProductUpdate.");
+
+            if (heightCm.IsSet && heightCm.Value == null)
+                throw new ArgumentNullException(nameof(heightCm), "Property is not nullable for class ProductUpdate.");
+
             if (varVersion.IsSet && varVersion.Value == null)
                 throw new ArgumentNullException(nameof(varVersion), "Property is not nullable for class ProductUpdate.");
 
-            return new ProductUpdate(title, description, categoryId, brand, barcode, externalId, priceUzs, compareAtUzs, stock, ikpu, packageCode, imageUrls, videoUrl, attributes, varVersion);
+            return new ProductUpdate(title, description, categoryId, brand, barcode, externalId, priceUzs, compareAtUzs, stock, ikpu, packageCode, imageUrls, videoUrl, attributes, weightKg, lengthCm, widthCm, heightCm, varVersion);
         }
 
         /// <summary>
@@ -561,6 +657,18 @@ namespace Dona.Api.Model
                 writer.WritePropertyName("attributes");
                 JsonSerializer.Serialize(writer, productUpdate.Attributes, jsonSerializerOptions);
             }
+            if (productUpdate.WeightKgOption.IsSet)
+                writer.WriteNumber("weight_kg", productUpdate.WeightKgOption.Value!.Value);
+
+            if (productUpdate.LengthCmOption.IsSet)
+                writer.WriteNumber("length_cm", productUpdate.LengthCmOption.Value!.Value);
+
+            if (productUpdate.WidthCmOption.IsSet)
+                writer.WriteNumber("width_cm", productUpdate.WidthCmOption.Value!.Value);
+
+            if (productUpdate.HeightCmOption.IsSet)
+                writer.WriteNumber("height_cm", productUpdate.HeightCmOption.Value!.Value);
+
             if (productUpdate.VarVersionOption.IsSet)
                 writer.WriteString("version", productUpdate.VarVersion);
         }

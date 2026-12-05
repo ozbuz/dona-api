@@ -72,6 +72,10 @@ class ProductCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_urls' => 'string[]',
         'video_url' => 'string',
         'attributes' => 'array<string,mixed>',
+        'weight_kg' => 'float',
+        'length_cm' => 'float',
+        'width_cm' => 'float',
+        'height_cm' => 'float',
         'variants' => '\Dona\Api\Model\VariantInput[]',
         'publish' => 'bool'
     ];
@@ -99,6 +103,10 @@ class ProductCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_urls' => 'uri',
         'video_url' => 'uri',
         'attributes' => null,
+        'weight_kg' => null,
+        'length_cm' => null,
+        'width_cm' => null,
+        'height_cm' => null,
         'variants' => null,
         'publish' => null
     ];
@@ -124,6 +132,10 @@ class ProductCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_urls' => false,
         'video_url' => false,
         'attributes' => false,
+        'weight_kg' => false,
+        'length_cm' => false,
+        'width_cm' => false,
+        'height_cm' => false,
         'variants' => false,
         'publish' => false
     ];
@@ -229,6 +241,10 @@ class ProductCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_urls' => 'image_urls',
         'video_url' => 'video_url',
         'attributes' => 'attributes',
+        'weight_kg' => 'weight_kg',
+        'length_cm' => 'length_cm',
+        'width_cm' => 'width_cm',
+        'height_cm' => 'height_cm',
         'variants' => 'variants',
         'publish' => 'publish'
     ];
@@ -254,6 +270,10 @@ class ProductCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_urls' => 'setImageUrls',
         'video_url' => 'setVideoUrl',
         'attributes' => 'setAttributes',
+        'weight_kg' => 'setWeightKg',
+        'length_cm' => 'setLengthCm',
+        'width_cm' => 'setWidthCm',
+        'height_cm' => 'setHeightCm',
         'variants' => 'setVariants',
         'publish' => 'setPublish'
     ];
@@ -279,6 +299,10 @@ class ProductCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_urls' => 'getImageUrls',
         'video_url' => 'getVideoUrl',
         'attributes' => 'getAttributes',
+        'weight_kg' => 'getWeightKg',
+        'length_cm' => 'getLengthCm',
+        'width_cm' => 'getWidthCm',
+        'height_cm' => 'getHeightCm',
         'variants' => 'getVariants',
         'publish' => 'getPublish'
     ];
@@ -355,6 +379,10 @@ class ProductCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('image_urls', $data ?? [], null);
         $this->setIfExists('video_url', $data ?? [], null);
         $this->setIfExists('attributes', $data ?? [], null);
+        $this->setIfExists('weight_kg', $data ?? [], null);
+        $this->setIfExists('length_cm', $data ?? [], null);
+        $this->setIfExists('width_cm', $data ?? [], null);
+        $this->setIfExists('height_cm', $data ?? [], null);
         $this->setIfExists('variants', $data ?? [], null);
         $this->setIfExists('publish', $data ?? [], null);
     }
@@ -416,6 +444,22 @@ class ProductCreate implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['image_urls']) && (count($this->container['image_urls']) > 20)) {
             $invalidProperties[] = "invalid value for 'image_urls', number of items must be less than or equal to 20.";
+        }
+
+        if (!is_null($this->container['weight_kg']) && ($this->container['weight_kg'] <= 0)) {
+            $invalidProperties[] = "invalid value for 'weight_kg', must be bigger than 0.";
+        }
+
+        if (!is_null($this->container['length_cm']) && ($this->container['length_cm'] <= 0)) {
+            $invalidProperties[] = "invalid value for 'length_cm', must be bigger than 0.";
+        }
+
+        if (!is_null($this->container['width_cm']) && ($this->container['width_cm'] <= 0)) {
+            $invalidProperties[] = "invalid value for 'width_cm', must be bigger than 0.";
+        }
+
+        if (!is_null($this->container['height_cm']) && ($this->container['height_cm'] <= 0)) {
+            $invalidProperties[] = "invalid value for 'height_cm', must be bigger than 0.";
         }
 
         if (!is_null($this->container['variants']) && (count($this->container['variants']) > 100)) {
@@ -864,6 +908,130 @@ class ProductCreate implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable attributes cannot be null');
         }
         $this->container['attributes'] = $attributes;
+
+        return $this;
+    }
+
+    /**
+     * Gets weight_kg
+     *
+     * @return float|null
+     */
+    public function getWeightKg()
+    {
+        return $this->container['weight_kg'];
+    }
+
+    /**
+     * Sets weight_kg
+     *
+     * @param float|null $weight_kg Weight of ONE unit in kilograms — above 0, at most 3 decimals, under 1000 (the column is numeric(6,3)). It drives the seller delivery fee. Refusals: `details[].code` = `invalid_weight` (zero, negative, more than 3 decimals), `weight_out_of_range` (1000 kg or more), `parcel_required` (a `publish` while `catalog.require_parcel_for_active` is on and the product has no weight). `null` is `invalid` — a weight can be changed, not unset. Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setWeightKg($weight_kg)
+    {
+        if (is_null($weight_kg)) {
+            throw new \InvalidArgumentException('non-nullable weight_kg cannot be null');
+        }
+        if (($weight_kg <= 0)) {
+            throw new \InvalidArgumentException('invalid value for $weight_kg when calling ProductCreate., must be bigger than 0.');
+        }
+
+        $this->container['weight_kg'] = $weight_kg;
+
+        return $this;
+    }
+
+    /**
+     * Gets length_cm
+     *
+     * @return float|null
+     */
+    public function getLengthCm()
+    {
+        return $this->container['length_cm'];
+    }
+
+    /**
+     * Sets length_cm
+     *
+     * @param float|null $length_cm Length of ONE unit in centimetres — above 0, at most 1 decimal (the column keeps 0.1 cm — a second decimal is refused, never rounded), under 100000. Refusals: `invalid_size` (zero, negative, more than 1 decimal), `length_out_of_range`. The three sides are independent: send any of them. Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setLengthCm($length_cm)
+    {
+        if (is_null($length_cm)) {
+            throw new \InvalidArgumentException('non-nullable length_cm cannot be null');
+        }
+        if (($length_cm <= 0)) {
+            throw new \InvalidArgumentException('invalid value for $length_cm when calling ProductCreate., must be bigger than 0.');
+        }
+
+        $this->container['length_cm'] = $length_cm;
+
+        return $this;
+    }
+
+    /**
+     * Gets width_cm
+     *
+     * @return float|null
+     */
+    public function getWidthCm()
+    {
+        return $this->container['width_cm'];
+    }
+
+    /**
+     * Sets width_cm
+     *
+     * @param float|null $width_cm Width of ONE unit in centimetres — same rule as `length_cm` (`invalid_size`, `width_out_of_range`). Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setWidthCm($width_cm)
+    {
+        if (is_null($width_cm)) {
+            throw new \InvalidArgumentException('non-nullable width_cm cannot be null');
+        }
+        if (($width_cm <= 0)) {
+            throw new \InvalidArgumentException('invalid value for $width_cm when calling ProductCreate., must be bigger than 0.');
+        }
+
+        $this->container['width_cm'] = $width_cm;
+
+        return $this;
+    }
+
+    /**
+     * Gets height_cm
+     *
+     * @return float|null
+     */
+    public function getHeightCm()
+    {
+        return $this->container['height_cm'];
+    }
+
+    /**
+     * Sets height_cm
+     *
+     * @param float|null $height_cm Height of ONE unit in centimetres — same rule as `length_cm` (`invalid_size`, `height_out_of_range`). Additive (2026-12-05).
+     *
+     * @return self
+     */
+    public function setHeightCm($height_cm)
+    {
+        if (is_null($height_cm)) {
+            throw new \InvalidArgumentException('non-nullable height_cm cannot be null');
+        }
+        if (($height_cm <= 0)) {
+            throw new \InvalidArgumentException('invalid value for $height_cm when calling ProductCreate., must be bigger than 0.');
+        }
+
+        $this->container['height_cm'] = $height_cm;
 
         return $this;
     }

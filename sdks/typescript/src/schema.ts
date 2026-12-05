@@ -2219,13 +2219,25 @@ export interface components {
             image_urls: string[];
             /** Format: uri */
             video_url: string | null;
+            /** @description Weight of ONE unit in kilograms; `null` while unset. Additive (2026-12-05). */
+            weight_kg?: number | null;
+            /** @description Length of ONE unit in centimetres; `null` while unset. Additive (2026-12-05). */
+            length_cm?: number | null;
+            /** @description Width of ONE unit in centimetres; `null` while unset. Additive (2026-12-05). */
+            width_cm?: number | null;
+            /** @description Height of ONE unit in centimetres; `null` while unset. Additive (2026-12-05). */
+            height_cm?: number | null;
+            /** @description `true` while the weight is exactly what a person at Dona set from an order's correction dialog (the weighed parcel) — a PATCH that changes `weight_kg` ends the mark, and the delivery fee then follows your number again. Read-only; `false` for every product Dona never corrected. Additive (2026-12-05). */
+            weight_verified_by_dona?: boolean;
+            /** @description `true` while the whole box (length, width, height) is exactly what a person at Dona measured; changing any side ends the mark. Read-only. Additive (2026-12-05). */
+            sizes_verified_by_dona?: boolean;
             attributes: {
                 [key: string]: unknown;
             };
             /** @description `manual`, `mass_upload`, `api`, … (products_created_via_check). */
             created_via: string;
             hold: {
-                /** @description `shop_not_activated` — a pending shop's publish waits in `product_shop_holds`. `unfulfilled_order` — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at `ack_url`. */
+                /** @description `shop_not_activated` — a pending shop's publish waits in `product_shop_holds`. `unfulfilled_order` — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at `ack_url`. `over_size_limit` — the delivery wall took the product off sale: a side over 120 cm or a unit over 50 kg, which Dona does not carry; correct `weight_kg` / the sizes (a PATCH) and it returns. `own_delivery_required` — an oversize unit Dona Express does not carry while the shop does not deliver it itself: the same fix, or turn on own delivery in the portal. Both are set by the weight or size write itself (2026-12-05). */
                 reason: string;
                 /**
                  * Format: uri
@@ -2234,7 +2246,7 @@ export interface components {
                 ack_url?: string;
                 /**
                  * Format: date-time
-                 * @description With `reason=unfulfilled_order` on a product read: when the fulfilment hold began (ISO 8601, Tashkent `+05:00`).
+                 * @description On a product read, with `reason=unfulfilled_order` / `over_size_limit` / `own_delivery_required`: when the hold began (ISO 8601, Tashkent `+05:00`).
                  */
                 since?: string;
             } | null;
@@ -2322,6 +2334,14 @@ export interface components {
             attributes?: {
                 [key: string]: unknown;
             };
+            /** @description Weight of ONE unit in kilograms — above 0, at most 3 decimals, under 1000 (the column is numeric(6,3)). It drives the seller delivery fee. Refusals: `details[].code` = `invalid_weight` (zero, negative, more than 3 decimals), `weight_out_of_range` (1000 kg or more), `parcel_required` (a `publish` while `catalog.require_parcel_for_active` is on and the product has no weight). `null` is `invalid` — a weight can be changed, not unset. Additive (2026-12-05). */
+            weight_kg?: number;
+            /** @description Length of ONE unit in centimetres — above 0, at most 1 decimal (the column keeps 0.1 cm — a second decimal is refused, never rounded), under 100000. Refusals: `invalid_size` (zero, negative, more than 1 decimal), `length_out_of_range`. The three sides are independent: send any of them. Additive (2026-12-05). */
+            length_cm?: number;
+            /** @description Width of ONE unit in centimetres — same rule as `length_cm` (`invalid_size`, `width_out_of_range`). Additive (2026-12-05). */
+            width_cm?: number;
+            /** @description Height of ONE unit in centimetres — same rule as `length_cm` (`invalid_size`, `height_out_of_range`). Additive (2026-12-05). */
+            height_cm?: number;
             variants?: components["schemas"]["VariantInput"][];
             /** @description Ask to publish after create; a pending shop's product is held until documents approval. */
             publish?: boolean;
@@ -2349,6 +2369,14 @@ export interface components {
             attributes?: {
                 [key: string]: unknown;
             };
+            /** @description On PATCH an absent field is unchanged and a value replaces. Weight of ONE unit in kilograms — above 0, at most 3 decimals, under 1000 (the column is numeric(6,3)). It drives the seller delivery fee. Refusals: `details[].code` = `invalid_weight` (zero, negative, more than 3 decimals), `weight_out_of_range` (1000 kg or more), `parcel_required` (a `publish` while `catalog.require_parcel_for_active` is on and the product has no weight). `null` is `invalid` — a weight can be changed, not unset. Additive (2026-12-05). */
+            weight_kg?: number;
+            /** @description Length of ONE unit in centimetres — above 0, at most 1 decimal (the column keeps 0.1 cm — a second decimal is refused, never rounded), under 100000. Refusals: `invalid_size` (zero, negative, more than 1 decimal), `length_out_of_range`. The three sides are independent: send any of them. Additive (2026-12-05). */
+            length_cm?: number;
+            /** @description Width of ONE unit in centimetres — same rule as `length_cm` (`invalid_size`, `width_out_of_range`). Additive (2026-12-05). */
+            width_cm?: number;
+            /** @description Height of ONE unit in centimetres — same rule as `length_cm` (`invalid_size`, `height_out_of_range`). Additive (2026-12-05). */
+            height_cm?: number;
             /** @description Optional optimistic lock; stale ⇒ `409 version_conflict`. */
             version?: string;
         };
@@ -2378,7 +2406,7 @@ export interface components {
             id: string;
             status: string;
             hold: {
-                /** @description `shop_not_activated` · a category requirement · `unfulfilled_order` (a fulfilment hold keeps it off sale: the write succeeded; release at `ack_url`). */
+                /** @description `shop_not_activated` · a category requirement · `unfulfilled_order` (a fulfilment hold keeps it off sale: the write succeeded; release at `ack_url`) · `over_size_limit` / `own_delivery_required` (the delivery wall took it off sale: the write succeeded; correct the weight or sizes — a unit side over 120 cm or over 50 kg is not carried, an oversize unit needs own delivery). */
                 reason: string;
                 /**
                  * Format: uri
@@ -2387,7 +2415,7 @@ export interface components {
                 ack_url?: string;
                 /**
                  * Format: date-time
-                 * @description With `reason=unfulfilled_order` on a product read: when the fulfilment hold began (ISO 8601, Tashkent `+05:00`).
+                 * @description On a product read, with `reason=unfulfilled_order` / `over_size_limit` / `own_delivery_required`: when the hold began (ISO 8601, Tashkent `+05:00`).
                  */
                 since?: string;
             } | null;
@@ -2400,7 +2428,7 @@ export interface components {
             id: string;
             status: string;
             hold: {
-                /** @description `shop_not_activated` · a category requirement · `unfulfilled_order` (a fulfilment hold keeps it off sale: the write succeeded; release at `ack_url`). */
+                /** @description `shop_not_activated` · a category requirement · `unfulfilled_order` (a fulfilment hold keeps it off sale: the write succeeded; release at `ack_url`) · `over_size_limit` / `own_delivery_required` (the delivery wall took it off sale: the write succeeded; correct the weight or sizes — a unit side over 120 cm or over 50 kg is not carried, an oversize unit needs own delivery). */
                 reason: string;
                 /**
                  * Format: uri
@@ -2409,7 +2437,7 @@ export interface components {
                 ack_url?: string;
                 /**
                  * Format: date-time
-                 * @description With `reason=unfulfilled_order` on a product read: when the fulfilment hold began (ISO 8601, Tashkent `+05:00`).
+                 * @description On a product read, with `reason=unfulfilled_order` / `over_size_limit` / `own_delivery_required`: when the hold began (ISO 8601, Tashkent `+05:00`).
                  */
                 since?: string;
             } | null;

@@ -37,6 +37,19 @@ class ProductUpdate:
         image_urls (list[str] | Unset):
         video_url (None | str | Unset):
         attributes (ProductUpdateAttributes | Unset):
+        weight_kg (float | Unset): On PATCH an absent field is unchanged and a value replaces. Weight of ONE unit in
+            kilograms — above 0, at most 3 decimals, under 1000 (the column is numeric(6,3)). It drives the seller delivery
+            fee. Refusals: `details[].code` = `invalid_weight` (zero, negative, more than 3 decimals), `weight_out_of_range`
+            (1000 kg or more), `parcel_required` (a `publish` while `catalog.require_parcel_for_active` is on and the
+            product has no weight). `null` is `invalid` — a weight can be changed, not unset. Additive (2026-12-05).
+        length_cm (float | Unset): Length of ONE unit in centimetres — above 0, at most 1 decimal (the column keeps 0.1
+            cm — a second decimal is refused, never rounded), under 100000. Refusals: `invalid_size` (zero, negative, more
+            than 1 decimal), `length_out_of_range`. The three sides are independent: send any of them. Additive
+            (2026-12-05).
+        width_cm (float | Unset): Width of ONE unit in centimetres — same rule as `length_cm` (`invalid_size`,
+            `width_out_of_range`). Additive (2026-12-05).
+        height_cm (float | Unset): Height of ONE unit in centimetres — same rule as `length_cm` (`invalid_size`,
+            `height_out_of_range`). Additive (2026-12-05).
         version (str | Unset): Optional optimistic lock; stale ⇒ `409 version_conflict`.
     """
 
@@ -54,6 +67,10 @@ class ProductUpdate:
     image_urls: list[str] | Unset = UNSET
     video_url: None | str | Unset = UNSET
     attributes: ProductUpdateAttributes | Unset = UNSET
+    weight_kg: float | Unset = UNSET
+    length_cm: float | Unset = UNSET
+    width_cm: float | Unset = UNSET
+    height_cm: float | Unset = UNSET
     version: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -104,6 +121,14 @@ class ProductUpdate:
         if not isinstance(self.attributes, Unset):
             attributes = self.attributes.to_dict()
 
+        weight_kg = self.weight_kg
+
+        length_cm = self.length_cm
+
+        width_cm = self.width_cm
+
+        height_cm = self.height_cm
+
         version = self.version
 
         field_dict: dict[str, Any] = {}
@@ -137,6 +162,14 @@ class ProductUpdate:
             field_dict["video_url"] = video_url
         if attributes is not UNSET:
             field_dict["attributes"] = attributes
+        if weight_kg is not UNSET:
+            field_dict["weight_kg"] = weight_kg
+        if length_cm is not UNSET:
+            field_dict["length_cm"] = length_cm
+        if width_cm is not UNSET:
+            field_dict["width_cm"] = width_cm
+        if height_cm is not UNSET:
+            field_dict["height_cm"] = height_cm
         if version is not UNSET:
             field_dict["version"] = version
 
@@ -210,6 +243,14 @@ class ProductUpdate:
         else:
             attributes = ProductUpdateAttributes.from_dict(_attributes)
 
+        weight_kg = d.pop("weight_kg", UNSET)
+
+        length_cm = d.pop("length_cm", UNSET)
+
+        width_cm = d.pop("width_cm", UNSET)
+
+        height_cm = d.pop("height_cm", UNSET)
+
         version = d.pop("version", UNSET)
 
         product_update = cls(
@@ -227,6 +268,10 @@ class ProductUpdate:
             image_urls=image_urls,
             video_url=video_url,
             attributes=attributes,
+            weight_kg=weight_kg,
+            length_cm=length_cm,
+            width_cm=width_cm,
+            height_cm=height_cm,
             version=version,
         )
 

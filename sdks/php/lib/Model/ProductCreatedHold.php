@@ -319,7 +319,7 @@ class ProductCreatedHold implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets reason
      *
-     * @param string $reason `shop_not_activated` · a category requirement · `unfulfilled_order` (a fulfilment hold keeps it off sale: the write succeeded; release at `ack_url`).
+     * @param string $reason `shop_not_activated` · a category requirement · `unfulfilled_order` (a fulfilment hold keeps it off sale: the write succeeded; release at `ack_url`) · `over_size_limit` / `own_delivery_required` (the delivery wall took it off sale: the write succeeded; correct the weight or sizes — a unit side over 120 cm or over 50 kg is not carried, an oversize unit needs own delivery).
      *
      * @return self
      */
@@ -373,7 +373,7 @@ class ProductCreatedHold implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets since
      *
-     * @param \DateTime|null $since With `reason=unfulfilled_order` on a product read: when the fulfilment hold began (ISO 8601, Tashkent `+05:00`).
+     * @param \DateTime|null $since On a product read, with `reason=unfulfilled_order` / `over_size_limit` / `own_delivery_required`: when the hold began (ISO 8601, Tashkent `+05:00`).
      *
      * @return self
      */

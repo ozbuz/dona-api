@@ -32,9 +32,9 @@ namespace Dona.Api.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ProductHold" /> class.
         /// </summary>
-        /// <param name="reason">&#x60;shop_not_activated&#x60; — a pending shop&#39;s publish waits in &#x60;product_shop_holds&#x60;. &#x60;unfulfilled_order&#x60; — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at &#x60;ack_url&#x60;.</param>
+        /// <param name="reason">&#x60;shop_not_activated&#x60; — a pending shop&#39;s publish waits in &#x60;product_shop_holds&#x60;. &#x60;unfulfilled_order&#x60; — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at &#x60;ack_url&#x60;. &#x60;over_size_limit&#x60; — the delivery wall took the product off sale: a side over 120 cm or a unit over 50 kg, which Dona does not carry; correct &#x60;weight_kg&#x60; / the sizes (a PATCH) and it returns. &#x60;own_delivery_required&#x60; — an oversize unit Dona Express does not carry while the shop does not deliver it itself: the same fix, or turn on own delivery in the portal. Both are set by the weight or size write itself (2026-12-05).</param>
         /// <param name="ackUrl">With &#x60;reason&#x3D;unfulfilled_order&#x60; only: the seller portal page that releases the product (&#x60;https://seller.dona.uz/products/{id}?release&#x3D;1&#x60;). The API never releases a fulfilment hold — the seller acknowledges in the portal or the app.</param>
-        /// <param name="since">With &#x60;reason&#x3D;unfulfilled_order&#x60; on a product read: when the fulfilment hold began (ISO 8601, Tashkent &#x60;+05:00&#x60;).</param>
+        /// <param name="since">On a product read, with &#x60;reason&#x3D;unfulfilled_order&#x60; / &#x60;over_size_limit&#x60; / &#x60;own_delivery_required&#x60;: when the hold began (ISO 8601, Tashkent &#x60;+05:00&#x60;).</param>
         [JsonConstructor]
         public ProductHold(string reason, Option<string?> ackUrl = default, Option<DateTimeOffset?> since = default)
         {
@@ -47,9 +47,9 @@ namespace Dona.Api.Model
         partial void OnCreated();
 
         /// <summary>
-        /// &#x60;shop_not_activated&#x60; — a pending shop&#39;s publish waits in &#x60;product_shop_holds&#x60;. &#x60;unfulfilled_order&#x60; — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at &#x60;ack_url&#x60;.
+        /// &#x60;shop_not_activated&#x60; — a pending shop&#39;s publish waits in &#x60;product_shop_holds&#x60;. &#x60;unfulfilled_order&#x60; — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at &#x60;ack_url&#x60;. &#x60;over_size_limit&#x60; — the delivery wall took the product off sale: a side over 120 cm or a unit over 50 kg, which Dona does not carry; correct &#x60;weight_kg&#x60; / the sizes (a PATCH) and it returns. &#x60;own_delivery_required&#x60; — an oversize unit Dona Express does not carry while the shop does not deliver it itself: the same fix, or turn on own delivery in the portal. Both are set by the weight or size write itself (2026-12-05).
         /// </summary>
-        /// <value>&#x60;shop_not_activated&#x60; — a pending shop&#39;s publish waits in &#x60;product_shop_holds&#x60;. &#x60;unfulfilled_order&#x60; — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at &#x60;ack_url&#x60;.</value>
+        /// <value>&#x60;shop_not_activated&#x60; — a pending shop&#39;s publish waits in &#x60;product_shop_holds&#x60;. &#x60;unfulfilled_order&#x60; — an order the shop did not fulfil took the product off sale (fulfilment holds); it stays off sale whatever its status until the seller re-enables it at &#x60;ack_url&#x60;. &#x60;over_size_limit&#x60; — the delivery wall took the product off sale: a side over 120 cm or a unit over 50 kg, which Dona does not carry; correct &#x60;weight_kg&#x60; / the sizes (a PATCH) and it returns. &#x60;own_delivery_required&#x60; — an oversize unit Dona Express does not carry while the shop does not deliver it itself: the same fix, or turn on own delivery in the portal. Both are set by the weight or size write itself (2026-12-05).</value>
         [JsonPropertyName("reason")]
         public string Reason { get; set; }
 
@@ -75,9 +75,9 @@ namespace Dona.Api.Model
         public Option<DateTimeOffset?> SinceOption { get; private set; }
 
         /// <summary>
-        /// With &#x60;reason&#x3D;unfulfilled_order&#x60; on a product read: when the fulfilment hold began (ISO 8601, Tashkent &#x60;+05:00&#x60;).
+        /// On a product read, with &#x60;reason&#x3D;unfulfilled_order&#x60; / &#x60;over_size_limit&#x60; / &#x60;own_delivery_required&#x60;: when the hold began (ISO 8601, Tashkent &#x60;+05:00&#x60;).
         /// </summary>
-        /// <value>With &#x60;reason&#x3D;unfulfilled_order&#x60; on a product read: when the fulfilment hold began (ISO 8601, Tashkent &#x60;+05:00&#x60;).</value>
+        /// <value>On a product read, with &#x60;reason&#x3D;unfulfilled_order&#x60; / &#x60;over_size_limit&#x60; / &#x60;own_delivery_required&#x60;: when the hold began (ISO 8601, Tashkent &#x60;+05:00&#x60;).</value>
         [JsonPropertyName("since")]
         public DateTimeOffset? Since { get { return this.SinceOption.Value; } set { this.SinceOption = new(value); } }
 

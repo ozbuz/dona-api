@@ -22,6 +22,12 @@ Name | Type | Description | Notes
 **package_code** | **string** |  |
 **image_urls** | **string[]** |  |
 **video_url** | **string** |  |
+**weight_kg** | **float** | Weight of ONE unit in kilograms; &#x60;null&#x60; while unset. Additive (2026-12-05). | [optional]
+**length_cm** | **float** | Length of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05). | [optional]
+**width_cm** | **float** | Width of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05). | [optional]
+**height_cm** | **float** | Height of ONE unit in centimetres; &#x60;null&#x60; while unset. Additive (2026-12-05). | [optional]
+**weight_verified_by_dona** | **bool** | &#x60;true&#x60; while the weight is exactly what a person at Dona set from an order&#39;s correction dialog (the weighed parcel) — a PATCH that changes &#x60;weight_kg&#x60; ends the mark, and the delivery fee then follows your number again. Read-only; &#x60;false&#x60; for every product Dona never corrected. Additive (2026-12-05). | [optional]
+**sizes_verified_by_dona** | **bool** | &#x60;true&#x60; while the whole box (length, width, height) is exactly what a person at Dona measured; changing any side ends the mark. Read-only. Additive (2026-12-05). | [optional]
 **attributes** | **array<string,mixed>** |  |
 **created_via** | **string** | &#x60;manual&#x60;, &#x60;mass_upload&#x60;, &#x60;api&#x60;, … (products_created_via_check). |
 **hold** | [**\Dona\Api\Model\ProductHold**](ProductHold.md) |  |

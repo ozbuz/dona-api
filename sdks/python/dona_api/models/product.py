@@ -50,6 +50,16 @@ class Product:
         version (str): Opaque (today the full-precision `updated_at`); echo verbatim.
         created_at (datetime.datetime): ISO 8601 with offset (Tashkent `+05:00` on output).
         updated_at (datetime.datetime): ISO 8601 with offset (Tashkent `+05:00` on output).
+        weight_kg (float | None | Unset): Weight of ONE unit in kilograms; `null` while unset. Additive (2026-12-05).
+        length_cm (float | None | Unset): Length of ONE unit in centimetres; `null` while unset. Additive (2026-12-05).
+        width_cm (float | None | Unset): Width of ONE unit in centimetres; `null` while unset. Additive (2026-12-05).
+        height_cm (float | None | Unset): Height of ONE unit in centimetres; `null` while unset. Additive (2026-12-05).
+        weight_verified_by_dona (bool | Unset): `true` while the weight is exactly what a person at Dona set from an
+            order's correction dialog (the weighed parcel) — a PATCH that changes `weight_kg` ends the mark, and the
+            delivery fee then follows your number again. Read-only; `false` for every product Dona never corrected. Additive
+            (2026-12-05).
+        sizes_verified_by_dona (bool | Unset): `true` while the whole box (length, width, height) is exactly what a
+            person at Dona measured; changing any side ends the mark. Read-only. Additive (2026-12-05).
         removed_by_dona (DonaRemoval | None | Unset): «Dona tomonidan sotuvdan olindi» — set while Dona keeps the
             product off sale (a moderation ban, an IP notice, a staff removal, an open listing review); null otherwise. A
             seller pause, a sold-out or a draft is never marked. Additive (2026-10-26).
@@ -80,6 +90,12 @@ class Product:
     version: str
     created_at: datetime.datetime
     updated_at: datetime.datetime
+    weight_kg: float | None | Unset = UNSET
+    length_cm: float | None | Unset = UNSET
+    width_cm: float | None | Unset = UNSET
+    height_cm: float | None | Unset = UNSET
+    weight_verified_by_dona: bool | Unset = UNSET
+    sizes_verified_by_dona: bool | Unset = UNSET
     removed_by_dona: DonaRemoval | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -161,6 +177,34 @@ class Product:
 
         updated_at = self.updated_at.isoformat()
 
+        weight_kg: float | None | Unset
+        if isinstance(self.weight_kg, Unset):
+            weight_kg = UNSET
+        else:
+            weight_kg = self.weight_kg
+
+        length_cm: float | None | Unset
+        if isinstance(self.length_cm, Unset):
+            length_cm = UNSET
+        else:
+            length_cm = self.length_cm
+
+        width_cm: float | None | Unset
+        if isinstance(self.width_cm, Unset):
+            width_cm = UNSET
+        else:
+            width_cm = self.width_cm
+
+        height_cm: float | None | Unset
+        if isinstance(self.height_cm, Unset):
+            height_cm = UNSET
+        else:
+            height_cm = self.height_cm
+
+        weight_verified_by_dona = self.weight_verified_by_dona
+
+        sizes_verified_by_dona = self.sizes_verified_by_dona
+
         removed_by_dona: dict[str, Any] | None | Unset
         if isinstance(self.removed_by_dona, Unset):
             removed_by_dona = UNSET
@@ -200,6 +244,18 @@ class Product:
                 "updated_at": updated_at,
             }
         )
+        if weight_kg is not UNSET:
+            field_dict["weight_kg"] = weight_kg
+        if length_cm is not UNSET:
+            field_dict["length_cm"] = length_cm
+        if width_cm is not UNSET:
+            field_dict["width_cm"] = width_cm
+        if height_cm is not UNSET:
+            field_dict["height_cm"] = height_cm
+        if weight_verified_by_dona is not UNSET:
+            field_dict["weight_verified_by_dona"] = weight_verified_by_dona
+        if sizes_verified_by_dona is not UNSET:
+            field_dict["sizes_verified_by_dona"] = sizes_verified_by_dona
         if removed_by_dona is not UNSET:
             field_dict["removed_by_dona"] = removed_by_dona
 
@@ -348,6 +404,46 @@ class Product:
 
         updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
 
+        def _parse_weight_kg(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        weight_kg = _parse_weight_kg(d.pop("weight_kg", UNSET))
+
+        def _parse_length_cm(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        length_cm = _parse_length_cm(d.pop("length_cm", UNSET))
+
+        def _parse_width_cm(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        width_cm = _parse_width_cm(d.pop("width_cm", UNSET))
+
+        def _parse_height_cm(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        height_cm = _parse_height_cm(d.pop("height_cm", UNSET))
+
+        weight_verified_by_dona = d.pop("weight_verified_by_dona", UNSET)
+
+        sizes_verified_by_dona = d.pop("sizes_verified_by_dona", UNSET)
+
         def _parse_removed_by_dona(data: object) -> DonaRemoval | None | Unset:
             if data is None:
                 return data
@@ -391,6 +487,12 @@ class Product:
             version=version,
             created_at=created_at,
             updated_at=updated_at,
+            weight_kg=weight_kg,
+            length_cm=length_cm,
+            width_cm=width_cm,
+            height_cm=height_cm,
+            weight_verified_by_dona=weight_verified_by_dona,
+            sizes_verified_by_dona=sizes_verified_by_dona,
             removed_by_dona=removed_by_dona,
         )
 
