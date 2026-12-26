@@ -13,17 +13,23 @@ T = TypeVar("T", bound="Settlement")
 
 @_attrs_define
 class Settlement:
-    """One ledger line of the shop's payable account.
+    """One line of the shop's money in the wallet. `account` says which money it moved: `available` (the balance the shop
+    can withdraw), `held` (sales still inside the hold) or `other`. A sale normally enters `held` first and reaches
+    `available` when the hold ends: `escrow_hold` and `escrow_release` are moves into and out of `held`, `sale_income`
+    is what reached `available`. So one sale is several lines: add up `signed_amount_uzs`, never the credit lines. For
+    the available balance alone, read the lines with `account` = `available`.
 
-    Attributes:
-        id (UUID):
-        txn_id (UUID):
-        direction (str): Known values (open set — tolerate new ones): `credit`, `debit`.
-        amount_uzs (int): Integer soʻm (no decimals).
-        signed_amount_uzs (int):
-        order_id (None | UUID):
-        memo (str):
-        created_at (datetime.datetime): ISO 8601 with offset (Tashkent `+05:00` on output).
+        Attributes:
+            id (UUID):
+            txn_id (UUID):
+            direction (str): Known values (open set — tolerate new ones): `credit`, `debit`.
+            amount_uzs (int): Integer soʻm (no decimals).
+            signed_amount_uzs (int):
+            order_id (None | UUID):
+            memo (str):
+            account (str): Which of the shop's money the line moved. Known values (open set — tolerate new ones):
+                `available`, `held`, `other`.
+            created_at (datetime.datetime): ISO 8601 with offset (Tashkent `+05:00` on output).
     """
 
     id: UUID
@@ -33,6 +39,7 @@ class Settlement:
     signed_amount_uzs: int
     order_id: None | UUID
     memo: str
+    account: str
     created_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -55,6 +62,8 @@ class Settlement:
 
         memo = self.memo
 
+        account = self.account
+
         created_at = self.created_at.isoformat()
 
         field_dict: dict[str, Any] = {}
@@ -68,6 +77,7 @@ class Settlement:
                 "signed_amount_uzs": signed_amount_uzs,
                 "order_id": order_id,
                 "memo": memo,
+                "account": account,
                 "created_at": created_at,
             }
         )
@@ -104,6 +114,8 @@ class Settlement:
 
         memo = d.pop("memo")
 
+        account = d.pop("account")
+
         created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
         settlement = cls(
@@ -114,6 +126,7 @@ class Settlement:
             signed_amount_uzs=signed_amount_uzs,
             order_id=order_id,
             memo=memo,
+            account=account,
             created_at=created_at,
         )
 

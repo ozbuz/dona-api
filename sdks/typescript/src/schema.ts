@@ -3469,12 +3469,12 @@ export interface components {
             available_uzs: number;
             /**
              * Format: int64
-             * @description Integer soʻm — earned, still inside the admin hold (not yet withdrawable).
+             * @description Integer soʻm — sales still inside the hold (not yet withdrawable), before the commission and fees taken at release, and any debt recovered then: less than this may reach `available_uzs`.
              */
             held_uzs: number;
             /**
              * Format: int64
-             * @description Integer soʻm — orders in flight, not yet earned.
+             * @description Integer soʻm — orders in flight, not yet earned. A forecast, not money: after the commission and fees already known to be taken at release; it can still change.
              */
             expected_uzs: number;
             /** @constant */
@@ -3485,7 +3485,7 @@ export interface components {
              */
             as_of: string;
         };
-        /** @description One ledger line of the shop's payable account. */
+        /** @description One line of the shop's money in the wallet. `account` says which money it moved: `available` (the balance the shop can withdraw), `held` (sales still inside the hold) or `other`. A sale normally enters `held` first and reaches `available` when the hold ends: `escrow_hold` and `escrow_release` are moves into and out of `held`, `sale_income` is what reached `available`. So one sale is several lines: add up `signed_amount_uzs`, never the credit lines. For the available balance alone, read the lines with `account` = `available`. */
         Settlement: {
             /** Format: uuid */
             id: string;
@@ -3503,6 +3503,8 @@ export interface components {
             /** Format: uuid */
             order_id: string | null;
             memo: string;
+            /** @description Which of the shop's money the line moved. Known values (open set — tolerate new ones): `available`, `held`, `other`. */
+            account: string;
             /**
              * Format: date-time
              * @description ISO 8601 with offset (Tashkent `+05:00` on output).
@@ -8437,7 +8439,7 @@ export interface operations {
                 order_id?: string;
                 /** @description Inclusive. */
                 from?: string;
-                /** @description Exclusive. */
+                /** @description Exclusive: a line stamped exactly at `to` is left out, so back-to-back windows never repeat a line. `from` and `to` must fall in the years 2000–9999, else `400 invalid_timestamp`. */
                 to?: string;
             };
             header?: {
@@ -8484,6 +8486,7 @@ export interface operations {
                      *           "signed_amount_uzs": 233100,
                      *           "order_id": "01997b2e-41c0-7e6f-8a9b-0c1d2e3f4a5b",
                      *           "memo": "sale_income",
+                     *           "account": "available",
                      *           "created_at": "2026-09-24T14:05:12+05:00"
                      *         }
                      *       ],

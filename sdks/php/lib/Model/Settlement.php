@@ -35,7 +35,7 @@ use \Dona\Api\ObjectSerializer;
  * Settlement Class Doc Comment
  *
  * @category Class
- * @description One ledger line of the shop&#39;s payable account.
+ * @description One line of the shop&#39;s money in the wallet. &#x60;account&#x60; says which money it moved: &#x60;available&#x60; (the balance the shop can withdraw), &#x60;held&#x60; (sales still inside the hold) or &#x60;other&#x60;. A sale normally enters &#x60;held&#x60; first and reaches &#x60;available&#x60; when the hold ends: &#x60;escrow_hold&#x60; and &#x60;escrow_release&#x60; are moves into and out of &#x60;held&#x60;, &#x60;sale_income&#x60; is what reached &#x60;available&#x60;. So one sale is several lines: add up &#x60;signed_amount_uzs&#x60;, never the credit lines. For the available balance alone, read the lines with &#x60;account&#x60; &#x3D; &#x60;available&#x60;.
  * @package  Dona\Api
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -65,6 +65,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'signed_amount_uzs' => 'int',
         'order_id' => 'string',
         'memo' => 'string',
+        'account' => 'string',
         'created_at' => '\DateTime'
     ];
 
@@ -83,6 +84,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'signed_amount_uzs' => 'int64',
         'order_id' => 'uuid',
         'memo' => null,
+        'account' => null,
         'created_at' => 'date-time'
     ];
 
@@ -99,6 +101,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'signed_amount_uzs' => false,
         'order_id' => true,
         'memo' => false,
+        'account' => false,
         'created_at' => false
     ];
 
@@ -195,6 +198,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'signed_amount_uzs' => 'signed_amount_uzs',
         'order_id' => 'order_id',
         'memo' => 'memo',
+        'account' => 'account',
         'created_at' => 'created_at'
     ];
 
@@ -211,6 +215,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'signed_amount_uzs' => 'setSignedAmountUzs',
         'order_id' => 'setOrderId',
         'memo' => 'setMemo',
+        'account' => 'setAccount',
         'created_at' => 'setCreatedAt'
     ];
 
@@ -227,6 +232,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'signed_amount_uzs' => 'getSignedAmountUzs',
         'order_id' => 'getOrderId',
         'memo' => 'getMemo',
+        'account' => 'getAccount',
         'created_at' => 'getCreatedAt'
     ];
 
@@ -294,6 +300,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('signed_amount_uzs', $data ?? [], null);
         $this->setIfExists('order_id', $data ?? [], null);
         $this->setIfExists('memo', $data ?? [], null);
+        $this->setIfExists('account', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
     }
 
@@ -344,6 +351,9 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['memo'] === null) {
             $invalidProperties[] = "'memo' can't be null";
+        }
+        if ($this->container['account'] === null) {
+            $invalidProperties[] = "'account' can't be null";
         }
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
@@ -555,6 +565,33 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable memo cannot be null');
         }
         $this->container['memo'] = $memo;
+
+        return $this;
+    }
+
+    /**
+     * Gets account
+     *
+     * @return string
+     */
+    public function getAccount()
+    {
+        return $this->container['account'];
+    }
+
+    /**
+     * Sets account
+     *
+     * @param string $account Which of the shop's money the line moved. Known values (open set — tolerate new ones): `available`, `held`, `other`.
+     *
+     * @return self
+     */
+    public function setAccount($account)
+    {
+        if (is_null($account)) {
+            throw new \InvalidArgumentException('non-nullable account cannot be null');
+        }
+        $this->container['account'] = $account;
 
         return $this;
     }

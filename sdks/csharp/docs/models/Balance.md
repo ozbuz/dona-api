@@ -6,8 +6,8 @@ The wallet's figures for the shop (the portal's `/sellers/me/finance/wallet`). N
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AvailableUzs** | **long** | Integer soʻm (no decimals). | 
-**HeldUzs** | **long** | Integer soʻm — earned, still inside the admin hold (not yet withdrawable). | 
-**ExpectedUzs** | **long** | Integer soʻm — orders in flight, not yet earned. | 
+**HeldUzs** | **long** | Integer soʻm — sales still inside the hold (not yet withdrawable), before the commission and fees taken at release, and any debt recovered then: less than this may reach &#x60;available_uzs&#x60;. | 
+**ExpectedUzs** | **long** | Integer soʻm — orders in flight, not yet earned. A forecast, not money: after the commission and fees already known to be taken at release; it can still change. | 
 **Currency** | **string** |  | 
 **AsOf** | **DateTimeOffset** | ISO 8601 with offset (Tashkent &#x60;+05:00&#x60; on output). | 
 
