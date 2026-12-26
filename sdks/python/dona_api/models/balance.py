@@ -17,8 +17,10 @@ class Balance:
 
         Attributes:
             available_uzs (int): Integer soʻm (no decimals).
-            held_uzs (int): Integer soʻm — earned, still inside the admin hold (not yet withdrawable).
-            expected_uzs (int): Integer soʻm — orders in flight, not yet earned.
+            held_uzs (int): Integer soʻm — sales still inside the hold (not yet withdrawable), before the commission and
+                fees taken at release, and any debt recovered then: less than this may reach `available_uzs`.
+            expected_uzs (int): Integer soʻm — orders in flight, not yet earned. A forecast, not money: after the commission
+                and fees already known to be taken at release; it can still change.
             currency (Literal['UZS']):
             as_of (datetime.datetime): ISO 8601 with offset (Tashkent `+05:00` on output).
     """

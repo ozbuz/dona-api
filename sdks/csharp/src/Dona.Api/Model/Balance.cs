@@ -33,8 +33,8 @@ namespace Dona.Api.Model
         /// Initializes a new instance of the <see cref="Balance" /> class.
         /// </summary>
         /// <param name="availableUzs">Integer soʻm (no decimals).</param>
-        /// <param name="heldUzs">Integer soʻm — earned, still inside the admin hold (not yet withdrawable).</param>
-        /// <param name="expectedUzs">Integer soʻm — orders in flight, not yet earned.</param>
+        /// <param name="heldUzs">Integer soʻm — sales still inside the hold (not yet withdrawable), before the commission and fees taken at release, and any debt recovered then: less than this may reach &#x60;available_uzs&#x60;.</param>
+        /// <param name="expectedUzs">Integer soʻm — orders in flight, not yet earned. A forecast, not money: after the commission and fees already known to be taken at release; it can still change.</param>
         /// <param name="currency">currency</param>
         /// <param name="asOf">ISO 8601 with offset (Tashkent &#x60;+05:00&#x60; on output).</param>
         [JsonConstructor]
@@ -116,16 +116,16 @@ namespace Dona.Api.Model
         public long AvailableUzs { get; set; }
 
         /// <summary>
-        /// Integer soʻm — earned, still inside the admin hold (not yet withdrawable).
+        /// Integer soʻm — sales still inside the hold (not yet withdrawable), before the commission and fees taken at release, and any debt recovered then: less than this may reach &#x60;available_uzs&#x60;.
         /// </summary>
-        /// <value>Integer soʻm — earned, still inside the admin hold (not yet withdrawable).</value>
+        /// <value>Integer soʻm — sales still inside the hold (not yet withdrawable), before the commission and fees taken at release, and any debt recovered then: less than this may reach &#x60;available_uzs&#x60;.</value>
         [JsonPropertyName("held_uzs")]
         public long HeldUzs { get; set; }
 
         /// <summary>
-        /// Integer soʻm — orders in flight, not yet earned.
+        /// Integer soʻm — orders in flight, not yet earned. A forecast, not money: after the commission and fees already known to be taken at release; it can still change.
         /// </summary>
-        /// <value>Integer soʻm — orders in flight, not yet earned.</value>
+        /// <value>Integer soʻm — orders in flight, not yet earned. A forecast, not money: after the commission and fees already known to be taken at release; it can still change.</value>
         [JsonPropertyName("expected_uzs")]
         public long ExpectedUzs { get; set; }
 

@@ -395,7 +395,7 @@ class Balance implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets held_uzs
      *
-     * @param int $held_uzs Integer soʻm — earned, still inside the admin hold (not yet withdrawable).
+     * @param int $held_uzs Integer soʻm — sales still inside the hold (not yet withdrawable), before the commission and fees taken at release, and any debt recovered then: less than this may reach `available_uzs`.
      *
      * @return self
      */
@@ -422,7 +422,7 @@ class Balance implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets expected_uzs
      *
-     * @param int $expected_uzs Integer soʻm — orders in flight, not yet earned.
+     * @param int $expected_uzs Integer soʻm — orders in flight, not yet earned. A forecast, not money: after the commission and fees already known to be taken at release; it can still change.
      *
      * @return self
      */

@@ -1499,10 +1499,10 @@ type Balance struct {
 	AvailableUzs int64           `json:"available_uzs"`
 	Currency     BalanceCurrency `json:"currency"`
 
-	// ExpectedUzs Integer soʻm — orders in flight, not yet earned.
+	// ExpectedUzs Integer soʻm — orders in flight, not yet earned. A forecast, not money: after the commission and fees already known to be taken at release; it can still change.
 	ExpectedUzs int64 `json:"expected_uzs"`
 
-	// HeldUzs Integer soʻm — earned, still inside the admin hold (not yet withdrawable).
+	// HeldUzs Integer soʻm — sales still inside the hold (not yet withdrawable), before the commission and fees taken at release, and any debt recovered then: less than this may reach `available_uzs`.
 	HeldUzs int64 `json:"held_uzs"`
 }
 
@@ -2951,8 +2951,11 @@ type ReturnPage struct {
 // Scope The 14 issuable scopes (glossary). `returns:write` is reserved and unissued. Known values (open set — tolerate new ones): `catalog:read`, `catalog:stock`, `catalog:write`, `orders:read`, `orders:write`, `orders:cancel`, `orders:pii`, `returns:read`, `health:read`, `attention:read`, `events:read`, `webhooks:manage`, `finance:read`, `mcp`.
 type Scope = string
 
-// Settlement One ledger line of the shop's payable account.
+// Settlement One line of the shop's money in the wallet. `account` says which money it moved: `available` (the balance the shop can withdraw), `held` (sales still inside the hold) or `other`. A sale normally enters `held` first and reaches `available` when the hold ends: `escrow_hold` and `escrow_release` are moves into and out of `held`, `sale_income` is what reached `available`. So one sale is several lines: add up `signed_amount_uzs`, never the credit lines. For the available balance alone, read the lines with `account` = `available`.
 type Settlement struct {
+	// Account Which of the shop's money the line moved. Known values (open set — tolerate new ones): `available`, `held`, `other`.
+	Account string `json:"account"`
+
 	// AmountUzs Integer soʻm (no decimals).
 	AmountUzs int64 `json:"amount_uzs"`
 
@@ -3640,7 +3643,7 @@ type ListSettlementsParams struct {
 	// From Inclusive.
 	From *time.Time `form:"from,omitempty" json:"from,omitempty"`
 
-	// To Exclusive.
+	// To Exclusive: a line stamped exactly at `to` is left out, so back-to-back windows never repeat a line. `from` and `to` must fall in the years 2000–9999, else `400 invalid_timestamp`.
 	To *time.Time `form:"to,omitempty" json:"to,omitempty"`
 
 	// AcceptLanguage Localises `message` in error bodies and single-language renderings. Default `uz`.

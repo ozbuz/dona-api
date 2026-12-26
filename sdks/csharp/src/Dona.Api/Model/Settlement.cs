@@ -25,7 +25,7 @@ using Dona.Api.Client;
 namespace Dona.Api.Model
 {
     /// <summary>
-    /// One ledger line of the shop&#39;s payable account.
+    /// One line of the shop&#39;s money in the wallet. &#x60;account&#x60; says which money it moved: &#x60;available&#x60; (the balance the shop can withdraw), &#x60;held&#x60; (sales still inside the hold) or &#x60;other&#x60;. A sale normally enters &#x60;held&#x60; first and reaches &#x60;available&#x60; when the hold ends: &#x60;escrow_hold&#x60; and &#x60;escrow_release&#x60; are moves into and out of &#x60;held&#x60;, &#x60;sale_income&#x60; is what reached &#x60;available&#x60;. So one sale is several lines: add up &#x60;signed_amount_uzs&#x60;, never the credit lines. For the available balance alone, read the lines with &#x60;account&#x60; &#x3D; &#x60;available&#x60;.
     /// </summary>
     public partial class Settlement
     {
@@ -38,10 +38,11 @@ namespace Dona.Api.Model
         /// <param name="amountUzs">Integer soʻm (no decimals).</param>
         /// <param name="signedAmountUzs">signedAmountUzs</param>
         /// <param name="memo">memo</param>
+        /// <param name="account">Which of the shop&#39;s money the line moved. Known values (open set — tolerate new ones): &#x60;available&#x60;, &#x60;held&#x60;, &#x60;other&#x60;.</param>
         /// <param name="createdAt">ISO 8601 with offset (Tashkent &#x60;+05:00&#x60; on output).</param>
         /// <param name="orderId">orderId</param>
         [JsonConstructor]
-        public Settlement(Guid id, Guid txnId, string direction, long amountUzs, long signedAmountUzs, string memo, DateTimeOffset createdAt, Guid? orderId = default)
+        public Settlement(Guid id, Guid txnId, string direction, long amountUzs, long signedAmountUzs, string memo, string account, DateTimeOffset createdAt, Guid? orderId = default)
         {
             Id = id;
             TxnId = txnId;
@@ -49,6 +50,7 @@ namespace Dona.Api.Model
             AmountUzs = amountUzs;
             SignedAmountUzs = signedAmountUzs;
             Memo = memo;
+            Account = account;
             CreatedAt = createdAt;
             OrderId = orderId;
             OnCreated();
@@ -95,6 +97,13 @@ namespace Dona.Api.Model
         public string Memo { get; set; }
 
         /// <summary>
+        /// Which of the shop&#39;s money the line moved. Known values (open set — tolerate new ones): &#x60;available&#x60;, &#x60;held&#x60;, &#x60;other&#x60;.
+        /// </summary>
+        /// <value>Which of the shop&#39;s money the line moved. Known values (open set — tolerate new ones): &#x60;available&#x60;, &#x60;held&#x60;, &#x60;other&#x60;.</value>
+        [JsonPropertyName("account")]
+        public string Account { get; set; }
+
+        /// <summary>
         /// ISO 8601 with offset (Tashkent &#x60;+05:00&#x60; on output).
         /// </summary>
         /// <value>ISO 8601 with offset (Tashkent &#x60;+05:00&#x60; on output).</value>
@@ -121,6 +130,7 @@ namespace Dona.Api.Model
             sb.Append("  AmountUzs: ").Append(AmountUzs).Append("\n");
             sb.Append("  SignedAmountUzs: ").Append(SignedAmountUzs).Append("\n");
             sb.Append("  Memo: ").Append(Memo).Append("\n");
+            sb.Append("  Account: ").Append(Account).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  OrderId: ").Append(OrderId).Append("\n");
             sb.Append("}\n");
@@ -171,6 +181,7 @@ namespace Dona.Api.Model
             Option<long?> amountUzs = default;
             Option<long?> signedAmountUzs = default;
             Option<string?> memo = default;
+            Option<string?> account = default;
             Option<DateTimeOffset?> createdAt = default;
             Option<Guid?> orderId = default;
 
@@ -207,6 +218,9 @@ namespace Dona.Api.Model
                         case "memo":
                             memo = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "account":
+                            account = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "created_at":
                             createdAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
@@ -237,6 +251,9 @@ namespace Dona.Api.Model
             if (!memo.IsSet)
                 throw new ArgumentException("Property is required for class Settlement.", nameof(memo));
 
+            if (!account.IsSet)
+                throw new ArgumentException("Property is required for class Settlement.", nameof(account));
+
             if (!createdAt.IsSet)
                 throw new ArgumentException("Property is required for class Settlement.", nameof(createdAt));
 
@@ -261,10 +278,13 @@ namespace Dona.Api.Model
             if (memo.IsSet && memo.Value == null)
                 throw new ArgumentNullException(nameof(memo), "Property is not nullable for class Settlement.");
 
+            if (account.IsSet && account.Value == null)
+                throw new ArgumentNullException(nameof(account), "Property is not nullable for class Settlement.");
+
             if (createdAt.IsSet && createdAt.Value == null)
                 throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class Settlement.");
 
-            return new Settlement(id.Value!.Value!, txnId.Value!.Value!, direction.Value!, amountUzs.Value!.Value!, signedAmountUzs.Value!.Value!, memo.Value!, createdAt.Value!.Value!, orderId.Value!);
+            return new Settlement(id.Value!.Value!, txnId.Value!.Value!, direction.Value!, amountUzs.Value!.Value!, signedAmountUzs.Value!.Value!, memo.Value!, account.Value!, createdAt.Value!.Value!, orderId.Value!);
         }
 
         /// <summary>
@@ -297,6 +317,9 @@ namespace Dona.Api.Model
             if (settlement.Memo == null)
                 throw new ArgumentNullException(nameof(settlement.Memo), "Property is required for class Settlement.");
 
+            if (settlement.Account == null)
+                throw new ArgumentNullException(nameof(settlement.Account), "Property is required for class Settlement.");
+
             writer.WriteString("id", settlement.Id);
 
             writer.WriteString("txn_id", settlement.TxnId);
@@ -308,6 +331,8 @@ namespace Dona.Api.Model
             writer.WriteNumber("signed_amount_uzs", settlement.SignedAmountUzs);
 
             writer.WriteString("memo", settlement.Memo);
+
+            writer.WriteString("account", settlement.Account);
 
             writer.WriteString("created_at", settlement.CreatedAt.ToString(CreatedAtFormat));
 

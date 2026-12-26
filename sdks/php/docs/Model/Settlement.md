@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **signed_amount_uzs** | **int** |  |
 **order_id** | **string** |  |
 **memo** | **string** |  |
+**account** | **string** | Which of the shop&#39;s money the line moved. Known values (open set — tolerate new ones): &#x60;available&#x60;, &#x60;held&#x60;, &#x60;other&#x60;. |
 **created_at** | **\DateTime** | ISO 8601 with offset (Tashkent &#x60;+05:00&#x60; on output). |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
